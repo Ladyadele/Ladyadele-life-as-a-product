@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who I Work With: Niqabsister, Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0c;
+      --ink-soft: #4a4843;
+      --ink-faint: #9a9890;
+      --paper: #f7f5f0;
+      --paper2: #eeeae2;
+      --paper3: #e5e0d6;
+      --white: #ffffff;
+      --line: rgba(15,14,12,0.1);
+      --line-strong: rgba(15,14,12,0.18);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(247,245,240,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 3rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .pill-nav {
+      display: flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 100px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .pill-btn {
+      padding: 7px 18px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      cursor: pointer;
+      color: var(--ink-faint);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-btn:last-child { border-right: none; }
+    .pill-btn.active { background: var(--ink); color: var(--paper); }
+    .pill-btn:not(.active):hover { background: var(--paper2); color: var(--ink); }
+
+    /* ══ INTRO HEADER ══ */
+    .intro {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 3rem 3.5rem;
+    }
+
+    .intro-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background: var(--ink-faint);
+    }
+
+    .eyebrow-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      max-width: 640px;
+    }
+
+    .intro h1 em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .intro-body {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      max-width: 540px;
+      border-left: 2px solid var(--paper3);
+      padding-left: 1.25rem;
+    }
+
+    /* ══ USER TYPE TOGGLE ══ */
+    .user-toggle {
+      max-width: 960px;
+      margin: 0 auto 0;
+      padding: 0 3rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .toggle-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      padding: 5px 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 100px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-pill:hover { background: var(--paper2); }
+
+    .toggle-pill.primary-pill {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .toggle-pill.secondary-pill {
+      background: var(--paper3);
+      color: var(--ink-soft);
+      border-color: var(--paper3);
+    }
+
+    /* ══ PANELS ══ */
+    .panel { display: none; }
+    .panel.active {
+      display: block;
+      animation: rise 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══ PERSONA LAYOUT ══ */
+    .persona-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 3rem 5rem;
+    }
+
+    /* Top identity bar */
+    .persona-identity {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2rem 0 2rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+      gap: 2rem;
+    }
+
+    .identity-left { display: flex; align-items: center; gap: 1.25rem; }
+
+    .monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      flex-shrink: 0;
+      border: 1px solid var(--line-strong);
+    }
+
+    .identity-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .identity-role {
+      font-size: 12px;
+      color: var(--ink-faint);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* Two-column content */
+    .persona-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .col-left { display: flex; flex-direction: column; gap: 2rem; }
+    .col-right { display: flex; flex-direction: column; gap: 2rem; }
+
+    .section-hed {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prose {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* Pain quote */
+    .pain-quote {
+      padding: 1.25rem 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      position: relative;
+    }
+
+    .pain-quote::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .pain-qmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      line-height: 0.6;
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .pain-quote p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    /* What I bring block */
+    .bring-block {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .bring-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247,245,240,0.4);
+      margin-bottom: 0.6rem;
+    }
+
+    .bring-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+      color: var(--paper);
+    }
+
+    .bring-desc {
+      font-size: 13px;
+      color: rgba(247,245,240,0.7);
+      line-height: 1.75;
+    }
+
+    /* Trait grid */
+    .trait-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .trait-cell {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+    }
+
+    .trait-k {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 3px;
+    }
+
+    .trait-v {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Moment block */
+    .moment-block {
+      background: var(--paper2);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .moment-block .prose {
+      font-size: 13px;
+    }
+
+    /* Success quote */
+    .success-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Meter */
+    .meter-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .meter-row-item { display: flex; flex-direction: column; gap: 5px; }
+
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .meter-track {
+      height: 3px;
+      background: var(--paper3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Divider */
+    hr { border: none; border-top: 1px solid var(--line); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ══ COLOR THEMES ══ */
+    /* Funsho — warm amber */
+    .p1-mono { background: #fdf3e3; color: #7a4f1e; }
+    .p1-fill { background: #c97b2a; }
+    .p1-qm { color: #c97b2a; }
+
+    /* Chidi — steel blue */
+    .p2-mono { background: #e8f0fb; color: #1a437a; }
+    .p2-fill { background: #2d6fc4; }
+    .p2-qm { color: #2d6fc4; }
+
+    /* Williams — deep teal */
+    .p3-mono { background: #e2f4ef; color: #144d3b; }
+    .p3-fill { background: #1a8c68; }
+    .p3-qm { color: #1a8c68; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-center { display: none; }
+      .intro, .persona-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .intro h1 { font-size: 36px; }
+      .persona-cols { grid-template-columns: 1fr; gap: 2rem; }
+      .persona-identity { flex-direction: column; gap: 1rem; }
+      .pill-btn { padding: 7px 12px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-name">Niqabsister</span>
+    <span class="nav-sub">Product Manager</span>
+  </div>
+  <span class="nav-center">Who I Work With</span>
+  <div class="pill-nav">
+    <button class="pill-btn active" onclick="switchTab(0)">Funsho</button>
+    <button class="pill-btn" onclick="switchTab(1)">Chidi</button>
+    <button class="pill-btn" onclick="switchTab(2)">Mr. Williams</button>
+  </div>
+</nav>
+
+<!-- ══ INTRO ══ -->
+<div class="intro">
+  <div class="intro-eyebrow">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">User Personas · PRD Appendix</span>
+  </div>
+  <h1>The people whose problems<br><em>I was built to solve</em></h1>
+  <p class="intro-body">
+    Every engagement I take on starts with a person, not a product. These are the three archetypes I serve most, the friction they carry daily, and exactly how I show up to remove it.
+  </p>
+</div>
+
+
+<!-- ════════════════════════════════
+     PANEL 1 — FUNSHO
+════════════════════════════════ -->
+<div class="panel active" id="panel-0">
+  <div class="persona-wrap">
+
+    <div class="persona-identity">
+      <div class="identity-left">
+        <div class="monogram p1-mono">F</div>
+        <div>
+          <p class="identity-name">Funsho</p>
+          <p class="identity-role">Founder &amp; CEO · PopGuide · Early-Stage Startup</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-cols">
+      <div class="col-left">
+
+        <div>
+          <p class="section-hed">Who he is</p>
+          <p class="prose">Funsho has a brilliant, specific vision for a local service platform, and almost no budget to realise it. He moves fast, thinks in sprints, and feels the weight of every financial decision. He does not have time to manage every operational detail, but he cannot afford to let things slip either.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">His daily reality</p>
+          <div class="trait-grid">
+            <div class="trait-cell"><p class="trait-k">Stage</p><p class="trait-v">Pre-seed</p></div>
+            <div class="trait-cell"><p class="trait-k">Biggest fear</p><p class="trait-v">Burning runway</p></div>
+            <div class="trait-cell"><p class="trait-k">Decision lens</p><p class="trait-v">ROI per naira</p></div>
+            <div class="trait-cell"><p class="trait-k">Work style</p><p class="trait-v">Scrappy &amp; fast</p></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">Pressure points</p>
+          <div class="meter-stack">
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Cost pressure</span><span>92%</span></div>
+              <div class="meter-track"><div class="meter-fill p1-fill" style="width:92%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Bandwidth available</span><span>24%</span></div>
+              <div class="meter-track"><div class="meter-fill p1-fill" style="width:24%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Team capacity</span><span>38%</span></div>
+              <div class="meter-track"><div class="meter-fill p1-fill" style="width:38%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-right">
+
+        <div>
+          <p class="section-hed">What he says out loud</p>
+          <div class="pain-quote p1-accent" style="border-left: 3px solid #c97b2a;">
+            <span class="pain-qmark p1-qm">"</span>
+            <p>I feel like I have to choose between cheap and bad or expensive and unaffordable. I'm stuck in the middle, losing weeks to a decision I can't win.</p>
+          </div>
+        </div>
+
+        <div class="bring-block">
+          <p class="bring-label">What I bring to Funsho</p>
+          <p class="bring-title">The Creative Pivot</p>
+          <p class="bring-desc">I do not accept the binary. I find the unconventional third path: crowdsourced photography, AI-assisted content, lean vendor negotiation, which delivers the quality he needs at the cost he can actually survive. He gets to move fast without compromising the vision.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">A real scenario</p>
+          <div class="moment-block">
+            <p class="prose">It's Tuesday at 11pm. He needs 200 product photos and has zero photography budget. By morning, I've mapped a user-contribution model, written the launch brief, and scoped a 3-week rollout. He wakes up to a plan, not a problem.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">What winning looks like</p>
+          <p class="success-q">"We launched on a shoestring, and nobody could tell."</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PANEL 2 — CHIDI
+════════════════════════════════ -->
+<div class="panel" id="panel-1">
+  <div class="persona-wrap">
+
+    <div class="persona-identity">
+      <div class="identity-left">
+        <div class="monogram p2-mono">C</div>
+        <div>
+          <p class="identity-name">Chidi</p>
+          <p class="identity-role">Lead Developer · Burse WPS · Team of 15</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-cols">
+      <div class="col-left">
+
+        <div>
+          <p class="section-hed">Who he is</p>
+          <p class="prose">Chidi is technically excellent and genuinely invested in his team. But he leads 15 developers, a mix of juniors and mids, and the pipeline only moves when he is watching it. Every meeting he attends is a bottleneck he creates by leaving Slack.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">His daily reality</p>
+          <div class="trait-grid">
+            <div class="trait-cell"><p class="trait-k">Team size</p><p class="trait-v">15 developers</p></div>
+            <div class="trait-cell"><p class="trait-k">Biggest fear</p><p class="trait-v">Blocked pipeline</p></div>
+            <div class="trait-cell"><p class="trait-k">Decision lens</p><p class="trait-v">Velocity metrics</p></div>
+            <div class="trait-cell"><p class="trait-k">Work style</p><p class="trait-v">Systems thinker</p></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">Pressure points</p>
+          <div class="meter-stack">
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>PR review backlog</span><span>87%</span></div>
+              <div class="meter-track"><div class="meter-fill p2-fill" style="width:87%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Meeting load</span><span>76%</span></div>
+              <div class="meter-track"><div class="meter-fill p2-fill" style="width:76%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Team velocity</span><span>41%</span></div>
+              <div class="meter-track"><div class="meter-fill p2-fill" style="width:41%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-right">
+
+        <div>
+          <p class="section-hed">What he says out loud</p>
+          <div class="pain-quote" style="border-left: 3px solid #2d6fc4;">
+            <span class="pain-qmark p2-qm">"</span>
+            <p>I'm in a 3-hour meeting and 14 devs are waiting on me. By the time I surface, half the team is blocked and we've lost the day. The process shouldn't depend on me being free.</p>
+          </div>
+        </div>
+
+        <div class="bring-block">
+          <p class="bring-label">What I bring to Chidi</p>
+          <p class="bring-title">The Team Lubricant</p>
+          <p class="bring-desc">I don't wait for Chidi to surface. I identify available reviewers, surface miscommunications between developers before they become merge conflicts, and keep decisions moving. When he comes up for air, the pipeline is already flowing.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">A real scenario</p>
+          <div class="moment-block">
+            <p class="prose">Chidi is presenting to stakeholders. A junior's PR has been waiting 6 hours. I find the available mid-level, route the review, flag a naming conflict in the diff, and close the loop, all before Chidi's meeting ends.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">What winning looks like</p>
+          <p class="success-q">"I came out of a 4-hour meeting and nothing was blocked."</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PANEL 3 — MR. WILLIAMS
+════════════════════════════════ -->
+<div class="panel" id="panel-2">
+  <div class="persona-wrap">
+
+    <div class="persona-identity">
+      <div class="identity-left">
+        <div class="monogram p3-mono">W</div>
+        <div>
+          <p class="identity-name">Mr. Williams</p>
+          <p class="identity-role">CEO · Starlight Product Agency</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-cols">
+      <div class="col-left">
+
+        <div>
+          <p class="section-hed">Who he is</p>
+          <p class="prose">Mr. Williams' agency survives entirely on client satisfaction. He builds products for other businesses, but his team lacks structure and clients have a habit of changing their minds mid-sprint. He needs a PM who does not just write documents; he needs one who listens for what clients forget to say.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">His daily reality</p>
+          <div class="trait-grid">
+            <div class="trait-cell"><p class="trait-k">Company type</p><p class="trait-v">Product agency</p></div>
+            <div class="trait-cell"><p class="trait-k">Biggest fear</p><p class="trait-v">Scope creep</p></div>
+            <div class="trait-cell"><p class="trait-k">Decision lens</p><p class="trait-v">Client retention</p></div>
+            <div class="trait-cell"><p class="trait-k">Work style</p><p class="trait-v">Relationship-first</p></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">Pressure points</p>
+          <div class="meter-stack">
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Scope creep exposure</span><span>83%</span></div>
+              <div class="meter-track"><div class="meter-fill p3-fill" style="width:83%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Client satisfaction risk</span><span>71%</span></div>
+              <div class="meter-track"><div class="meter-fill p3-fill" style="width:71%"></div></div>
+            </div>
+            <div class="meter-row-item">
+              <div class="meter-meta"><span>Team structure clarity</span><span>33%</span></div>
+              <div class="meter-track"><div class="meter-fill p3-fill" style="width:33%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-right">
+
+        <div>
+          <p class="section-hed">What he says out loud</p>
+          <div class="pain-quote" style="border-left: 3px solid #1a8c68;">
+            <span class="pain-qmark p3-qm">"</span>
+            <p>We finish the sprint, show the client, and they say "this isn't what I meant." But it's exactly what they said. I need someone who can hear the requirement they haven't said yet, and write it down before we build it.</p>
+          </div>
+        </div>
+
+        <div class="bring-block">
+          <p class="bring-label">What I bring to Mr. Williams</p>
+          <p class="bring-title">Documented Certainty</p>
+          <p class="bring-desc">I walk into every discovery session like a seasoned PM and leave with a requirements document the client reads and says "yes, exactly." I surface hidden assumptions, reframe vague briefs into precise specs, and give his team the clarity to build without second-guessing.</p>
+        </div>
+
+        <div>
+          <p class="section-hed">A real scenario</p>
+          <div class="moment-block">
+            <p class="prose">A client call ends. I draft a full PRD within the hour, including edge cases mentioned offhand, implicit UX expectations, and the client's own terminology used back at them. Sprint 1 begins with zero ambiguity.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-hed">What winning looks like</p>
+          <p class="success-q">"The client approved the PRD in one read. First time that's ever happened."</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span class="footer-brand">Niqabsister, Product Manager</span>
+  <span>User Personas · Part of the PRD · 2026</span>
+</footer>
+
+<script>
+  function switchTab(i) {
+    document.querySelectorAll('.pill-btn').forEach((b, j) => b.classList.toggle('active', i === j));
+    document.querySelectorAll('.panel').forEach((p, j) => p.classList.toggle('active', i === j));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
